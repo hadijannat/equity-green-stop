@@ -1,0 +1,79 @@
+city: "Aachen"
+crs_analysis: "EPSG:25832"
+
+data_source: "real"
+
+gtfs:
+  full_gtfs_url: "https://opendata.avv.de/current_GTFS/AVV_GTFS_mit_SPNV.zip"
+
+districts:
+  # Aachen statistical districts (WFS -> SHAPE-ZIP)
+  url: "https://geoserver.aachen.de/opendata/statistische_bezirke/wfs?service=WFS&request=GetFeature&typename=statistische_bezirke&outputformat=SHAPE-ZIP"
+  id_col: "statistisc"
+  # pop_col: "<population_column>"    # if population is stored in the WFS file
+  # population_csv: "data/raw/district_population.csv"
+  # population_id_col: "statistisc"
+  # population_value_col: "population"
+
+noise:
+  # Provide local raster paths or direct URLs for Lden/Lnight rasters
+  # lden_raster_path: "data/raw/lden.tif"
+  # lnight_raster_path: "data/raw/lnight.tif"
+  # lden_raster_url: "https://.../lden.tif"
+  # lnight_raster_url: "https://.../lnight.tif"
+
+  # WMS GetFeatureInfo fallback (NRW Umgebungslärm 2022, Runde 4)
+  wms_url: "https://www.wms.nrw.de/umwelt/laerm_stufe4"
+  lden_layers: ["STR_DEN", "SCB_DEN", "SCS_DEN", "IND_DEN", "FLG_DEN"]
+  lnight_layers: ["STR_NGT", "SCB_NGT", "SCS_NGT", "IND_NGT", "FLG_NGT"]
+  combine: "max"
+  wms_version: "1.3.0"
+  wms_info_format: "text/plain"
+  wms_buffer_m: 25.0
+  wms_width: 101
+  wms_height: 101
+  wms_max_workers: 6
+  wms_log_every: 200
+  wms_value_index: -1
+  wms_class_base_lden: 55.0
+  wms_class_base_lnight: 50.0
+  wms_class_step: 5.0
+  wms_class_floor: 0.0
+  wms_use_legend: true
+  wms_legend_order: "top_to_bottom"
+  wms_legend_value: "lower"
+  # wms_class_map_path: "data/raw/wms_class_map.json"  # optional explicit mapping {\"1\":55,\"2\":60,...}
+
+cost:
+  base: 10000
+  spread: 5000
+  seed: 42
+
+objectives:
+  lden_threshold: 55.0
+  lnight_weight: 0.6
+  impact_scale: 1.0
+
+equity:
+  metric: "gini"
+
+optimization:
+  budget_eur: 500000
+  k_min: 10
+  k_max: 30
+  n_seeds: 30
+  population_size: 60
+  generations: 220
+  mutation_rate: 0.02
+  crossover_rate: 0.9
+  local_search_every: 5
+  local_search_swaps: 12
+  algorithms: ["nsga2", "hv_fairswap", "random", "greedy_noise", "greedy_equity"]
+
+reporting:
+  run_tag: "aachen_real"
+  tag_filenames: true
+  enable_stats: true
+  enable_html: true
+  baseline_algo: "nsga2"
+  log_every_seed: 1

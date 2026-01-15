@@ -1,0 +1,37 @@
+city: "Aachen (synthetic)"
+crs_analysis: "EPSG:25832"
+
+synthetic:
+  n_stops: 250
+  n_districts: 12
+  seed: 42
+  noise_hotspots: 3
+  noise_sigma: 0.18
+  pop_min: 800
+  pop_max: 6000
+  cost_base: 9000
+  cost_spread: 6000
+
+objectives:
+  lden_threshold: 55.0
+  lnight_weight: 0.6
+  impact_scale: 1.0
+
+equity:
+  metric: "gini"  # gini or maximin
+
+optimization:
+  budget_eur: 700000
+  k_min: 15
+  k_max: 35
+  n_seeds: 10
+  population_size: 120
+  generations: 120
+  mutation_rate: 0.02
+  crossover_rate: 0.9
+  local_search_every: 5
+  local_search_swaps: 12
+  algorithms: ["nsga2", "hv_fairswap", "random", "greedy_noise", "greedy_equity"]
+
+reporting:
+  run_tag: "synth_v1"

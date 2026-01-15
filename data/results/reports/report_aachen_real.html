@@ -1,0 +1,166 @@
+<!doctype html>
+<html>
+<head>
+  <meta charset='utf-8'/>
+  <title>Equity Green-Stop Report</title>
+  <style>
+    body { font-family: Arial, sans-serif; margin: 24px; }
+    table { border-collapse: collapse; margin-bottom: 24px; }
+    th, td { border: 1px solid #ddd; padding: 6px 10px; }
+    th { background: #f2f2f2; }
+    h2 { margin-top: 28px; }
+  </style>
+  </head>
+  <body>
+    <h1>Equity Green-Stop Optimization Report</h1>
+    <h2>Hypervolume Summary</h2>
+    <table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>algorithm</th>
+      <th>mean</th>
+      <th>std</th>
+      <th>count</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>greedy_equity</td>
+      <td>80.596319</td>
+      <td>0.967524</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <td>greedy_noise</td>
+      <td>26.414055</td>
+      <td>1.996841</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <td>hv_fairswap</td>
+      <td>108.057903</td>
+      <td>1.569965</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <td>nsga2</td>
+      <td>108.043801</td>
+      <td>1.370171</td>
+      <td>30</td>
+    </tr>
+    <tr>
+      <td>random</td>
+      <td>23.554152</td>
+      <td>2.690483</td>
+      <td>30</td>
+    </tr>
+  </tbody>
+</table>
+    <h2>Wilcoxon Tests (Hypervolume)</h2>
+    <table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>baseline</th>
+      <th>algorithm</th>
+      <th>n</th>
+      <th>statistic</th>
+      <th>p_value</th>
+      <th>median_diff</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>nsga2</td>
+      <td>hv_fairswap</td>
+      <td>30</td>
+      <td>225.0</td>
+      <td>8.871948e-01</td>
+      <td>-0.176043</td>
+    </tr>
+    <tr>
+      <td>nsga2</td>
+      <td>random</td>
+      <td>30</td>
+      <td>0.0</td>
+      <td>1.862645e-09</td>
+      <td>-84.734386</td>
+    </tr>
+    <tr>
+      <td>nsga2</td>
+      <td>greedy_noise</td>
+      <td>30</td>
+      <td>0.0</td>
+      <td>1.862645e-09</td>
+      <td>-81.247057</td>
+    </tr>
+    <tr>
+      <td>nsga2</td>
+      <td>greedy_equity</td>
+      <td>30</td>
+      <td>0.0</td>
+      <td>1.862645e-09</td>
+      <td>-27.147357</td>
+    </tr>
+  </tbody>
+</table>
+    <h2>Non-dominated Front Stats</h2>
+    <table class="dataframe">
+  <thead>
+    <tr style="text-align: right;">
+      <th>algorithm</th>
+      <th>n_points</th>
+      <th>impact_mean</th>
+      <th>impact_max</th>
+      <th>gini_mean</th>
+      <th>gini_min</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>nsga2</td>
+      <td>269</td>
+      <td>191.866772</td>
+      <td>216.854762</td>
+      <td>0.625349</td>
+      <td>0.468796</td>
+    </tr>
+    <tr>
+      <td>hv_fairswap</td>
+      <td>483</td>
+      <td>185.743493</td>
+      <td>216.854762</td>
+      <td>0.603443</td>
+      <td>0.467048</td>
+    </tr>
+    <tr>
+      <td>random</td>
+      <td>7</td>
+      <td>56.559196</td>
+      <td>78.167838</td>
+      <td>0.662105</td>
+      <td>0.619040</td>
+    </tr>
+    <tr>
+      <td>greedy_noise</td>
+      <td>11</td>
+      <td>56.164489</td>
+      <td>87.329192</td>
+      <td>0.651994</td>
+      <td>0.618797</td>
+    </tr>
+    <tr>
+      <td>greedy_equity</td>
+      <td>97</td>
+      <td>136.567740</td>
+      <td>136.567740</td>
+      <td>0.458754</td>
+      <td>0.458754</td>
+    </tr>
+  </tbody>
+</table>
+    <h2>Figures</h2>
+    <h3>Pareto Fronts</h3><img src='pareto_aachen_real.png' style='max-width:100%;height:auto;'/>
+    <h3>Equity Distribution (Knee Solution)</h3><img src='equity_aachen_real.png' style='max-width:100%;height:auto;'/>
+    <h3>Selected Stops (Knee Solution)</h3><img src='map_aachen_real.png' style='max-width:100%;height:auto;'/>
+  </body>
+</html>

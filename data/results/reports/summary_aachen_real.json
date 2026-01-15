@@ -1,0 +1,33 @@
+{
+  "reference_point": {
+    "f1": 17.271202381052383,
+    "f2": 0.9838028300625699
+  },
+  "algorithms": {
+    "nsga2": {
+      "hypervolume_mean": 108.04380069560925,
+      "hypervolume_std": 1.3471411404613176,
+      "n_runs": 30
+    },
+    "hv_fairswap": {
+      "hypervolume_mean": 108.05790250347272,
+      "hypervolume_std": 1.54357671499221,
+      "n_runs": 30
+    },
+    "random": {
+      "hypervolume_mean": 23.55415162907144,
+      "hypervolume_std": 2.6452619035598692,
+      "n_runs": 30
+    },
+    "greedy_noise": {
+      "hypervolume_mean": 26.414054834602116,
+      "hypervolume_std": 1.9632786314109631,
+      "n_runs": 30
+    },
+    "greedy_equity": {
+      "hypervolume_mean": 80.59631907316376,
+      "hypervolume_std": 0.9512618624054282,
+      "n_runs": 30
+    }
+  }
+}

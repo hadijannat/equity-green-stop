@@ -1,0 +1,6 @@
+pyproj
+shapely
+geopandas
+rasterio
+requests
+contextily
